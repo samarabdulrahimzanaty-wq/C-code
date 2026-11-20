@@ -1,0 +1,122 @@
+#pragma once
+#include<iostream>
+using namespace std;
+namespace MyMath {
+	float ReabNum(string Message) {
+		float Num;
+		cout << Message; cin >> Num;
+		return Num;
+	}
+	float GetFraction(float Num) {
+		return Num - int(Num);
+	}
+	int MyRound(float Num) {
+		int intPart = (int)Num;
+		float Fraction = GetFraction(Num);
+		if (abs(Fraction) >= 0.5) {
+			if (Num > 0) {//11.7
+				return ++intPart;
+			}
+			else {
+				return --intPart;
+			}
+		}
+		else {
+			return intPart;
+		}
+	}
+	float ABS(float Num) {
+		if (Num < 0) {
+			return Num * -1;
+		}
+		else {
+			return Num;
+		}
+
+	}
+	int MyFloor(float Num) {
+		if (Num > 0) {
+			return (int)Num ;
+		}
+		else {
+			return (int)Num-1;
+		}
+	}
+	int MyCieling(float Num) {
+		if (abs(GetFraction(Num)) > 0) {
+			if (Num > 0) {
+				return (int)Num + 1;
+			}
+			else {
+				return (int)Num;
+			}
+		}
+		else {
+			return Num;
+		}
+	}
+	int MySqrt(float Num) {
+		return pow(Num, 0.5);
+	}
+}
+#pragma once
+#include<iostream>
+using namespace std;
+namespace MyMath {
+	float ReabNum(string Message) {
+		float Num;
+		cout << Message; cin >> Num;
+		return Num;
+	}
+	float GetFraction(float Num) {
+		return Num - int(Num);
+	}
+	int MyRound(float Num) {
+		int intPart = (int)Num;
+		float Fraction = GetFraction(Num);
+		if (abs(Fraction) >= 0.5) {
+			if (Num > 0) {//11.7
+				return ++intPart;
+			}
+			else {
+				return --intPart;
+			}
+		}
+		else {
+			return intPart;
+		}
+	}
+	float ABS(float Num) {
+		if (Num < 0) {
+			return Num * -1;
+		}
+		else {
+			return Num;
+		}
+
+	}
+	int MyFloor(float Num) {
+		if (Num > 0) {
+			return (int)Num ;
+		}
+		else {
+			return (int)Num-1;
+		}
+	}
+	int MyCieling(float Num) {
+		if (abs(GetFraction(Num)) > 0) {
+			if (Num > 0) {
+				return (int)Num + 1;
+			}
+			else {
+				return (int)Num;
+			}
+		}
+		else {
+			return Num;
+		}
+	}
+	int MySqrt(float Num) {
+		return pow(Num, 0.5);
+	}
+}
