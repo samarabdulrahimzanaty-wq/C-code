@@ -1,0 +1,143 @@
+#pragma once
+#include<iostream>
+#include<string>
+using namespace std;
+namespace MyCalculateRectangleArea {
+	float Num1, Num;
+	void ReadTwoNum(float& A, float& B) {
+		cout << "Please Enter Length Of Rectangle :\n"; cin >> A;
+		cout << "Please Enter Width Of Rectangle: \n"; cin >> B;
+	}
+	float CalcAreaOfRectangle(float A, float B) {
+		return A * B;
+	}
+	void PrintResult(float Area) {
+		cout << "Area Of Rectangle : " << Area << endl;
+	}
+
+}
+namespace MyCalcRectangleAreaThroughD_SideArea {
+	void ReadNumbers(float& A, float& D) {
+
+		cout << "Please Enter Side Of Rectangple:\n"; cin >> A;
+		cout << "Please Enter Diagonal Of Rectangle: \n"; cin >> D;
+	}
+	float CalArea(float A, float D) {
+		float area = A * sqrt((D * D) - (A * A));
+		return area;
+	}
+
+	void PrintResult(float Area) {
+		cout << "Area Of Rectangle Through diagonal and side area of Rectangle : " << Area << endl;
+	}
+
+
+}
+namespace MyCalcTriangleArea {
+	void ReadNum(float& a, float& h) {
+		cout << "Please Enter Side Of Triangle:\n"; cin >> a;
+		cout << "Please Enter High Of Triangle:\n"; cin >> h;
+	}
+	float AreaoFTriangle(float a, float h) {
+		return (a / 2) * h;
+	}
+	void PrintArea(float Area) {
+		cout << "Area Of Triangle : " << Area << endl;
+	}
+}
+namespace MyCircleArea {
+
+	float ReadRadius(float R) {
+
+		cout << "Please Enter Radius Of Circle :\n"; cin >> R;
+		return R;
+	}
+	float CircleArea(float R) {
+		const float PI = 3.14;
+		float Area = pow(R, 2) * PI;
+		return Area;
+	}
+	void PrintArea(float Area) {
+		cout << "The Area Of Circle: " << Area << endl;
+	}
+
+}
+namespace MyCircleAreaWithDiameter {
+	float ReadDiameter(float D) {
+
+		cout << "Please Enter Diameter : \n"; cin >> D;
+		return D;
+
+	}
+	float CalcArea(float D) {
+		const float PI = 3.14;
+		float Area = (PI * pow(D, 2)) / 4;
+		return Area;
+	}
+	void PrintArea(float Area) {
+		cout << "Area Of Circle by Diameter :  " << Area << endl;
+	}
+}
+namespace MyCircleAreaInscribedInaSquare {
+	float ReadSideSquare(float S) {
+		cout << "Please Enter Side Of Squar: \n"; cin >> S;
+		return S;
+	}
+	float CalArea(float S) {
+		const float PI = 3.14;
+		float Area = (PI * pow(S, 2)) / 4;
+		return Area;
+	}
+	void PrintResult(float Area) {
+		cout << "Circle Area  inscribed in a Squar: " << Area << endl;
+
+	}
+}
+namespace MyCircleAreaAlongTheCircumference {
+	float ReadCircumference() {
+		float l;
+		cout << "Please Enter Circumference : "; cin >> l;
+		return l;
+	}
+	float CalculateCircleAlongTheCircumference(float l) {
+		const float PI = 3.14;
+		float Area = pow(l, 2) / (4 * PI);
+		return Area;
+	}
+	void PrintResult(float Area) {
+		cout << "Area Of Circle A Long The Circumference : " << Area << endl;
+	}
+}
+namespace MyCircleAreaInscribedInAnIsoscelesTriangle {
+	void ReadDataTerangile(float& a, float& b) {
+		cout << "Please Enter Side Of Triangle -a? \n"; cin >> a;
+		cout << "Please Enter Side of Triangle -b ? \n"; cin >> b;
+	}
+	float CalArea(float a, float b) {
+		float area=0;
+		const float PI=3.14;
+		area = ((PI*pow(b, 2)) / 4) * ((2 * a - b) / (2 * a + b));
+		return area;
+	}
+	void PrintResult(float Area) {
+		cout << "Circle Area In Scribed In an Isosceles Traingle :  " << Area << endl;
+	}
+}
+namespace MyCircleAreaDescribedAroundOnArbitaryTriangle {
+	void ReadTriangleData(float& a, float& b, float& c) {
+		cout << "Enter Side Of Triangle a : "; cin >> a;
+		cout << "Enter Side Of Triangle b :"; cin >> b;
+		cout << "Enter Side Of Triangle c: "; cin >> c;
+	}
+	float CalCircle(float a, float b, float c) {
+		const float PI = 3.14;
+		float p = (a + b + c)/2;
+		float T = (a * b * c) / (4 * sqrt(p * (p - a) * (p - b) * (p - c)));
+		float Area = PI * pow(T, 2);
+		return Area;
+
+	}
+	void PrinTResult(float Area) {
+		cout << "Circle Area Circle Described Around An Arbitary Triangle " << Area << endl;
+	}
+}
