@@ -1,0 +1,21 @@
+#pragma once
+#include<iostream>
+using namespace std;
+namespace GetNumber {
+	int ReadNumber() {
+		int Num;
+		do {
+			cout << "Enter Number ?\n"; cin >> Num;
+		} while (Num < 0);
+		return Num;
+	}
+}
+
+namespace BinaryNumber {
+	int CalandBitWise(int Num1,int Num2) {
+		return (Num1 & Num2);
+	}
+	int CalOrBitWise(int Num1, int Num2) {
+		return (Num1 | Num2);
+	}
+}
