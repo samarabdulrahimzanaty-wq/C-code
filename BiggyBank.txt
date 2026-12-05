@@ -1,0 +1,23 @@
+#pragma once
+#include<iostream>
+using namespace std;
+struct StBiggyBank {
+	int pennies, nickels, dimes, quarters, dollars;
+};
+namespace MyBiggyBank {
+	StBiggyBank  GetNumbers() {
+		StBiggyBank biggybank;
+		cout << "Please Enter Pennies :\n"; cin >> biggybank.pennies;
+		cout << "Please Enter Nickels :\n"; cin >> biggybank.nickels;
+		cout << "Please Enter Dimes:\n"; cin >> biggybank.dimes;
+		cout << "Please Enter Quarters:\n"; cin >> biggybank.quarters;
+		cout << "Please Enter Dollars:\n"; cin >> biggybank.dollars;
+		return biggybank;
+
+	}
+	int CalculateTotalPennies(StBiggyBank BiggyBank) {
+		int Totalpennies = BiggyBank.pennies * 1 + BiggyBank.nickels * 5 + BiggyBank.dimes * 10 + BiggyBank.quarters * 25 + BiggyBank.dollars * 100;
+		return Totalpennies;
+	}
+
+}
