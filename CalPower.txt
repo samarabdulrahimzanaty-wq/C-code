@@ -1,0 +1,38 @@
+#pragma once
+#include<iostream>
+using namespace std;
+
+namespace MyValidNumber {
+	int ReadNum(string Message) {
+		int Num; cout << Message<<endl; cin >> Num;
+		while (cin.fail()||Num<0)
+		{
+			cin.clear();
+			cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+			cout << "Invalid Number Enter Number\n"; cin >> Num;
+
+		}
+		return Num;
+	}
+}
+namespace GETPower {
+	int PowerUsingRecursion(int Base, int Power) {
+		if (Power == 0) {
+			return 1;
+		}
+		else {
+			return Base * PowerUsingRecursion(Base, Power - 1);
+		}
+	}
+
+	int PowerUsingLoop(int Base, int Power) {
+		if (Power == 0) {
+			return 1;
+		}
+		int P = 1;
+		for (int i = 0; i < Power; i++) {
+			P = P * Base;
+		}
+		return P;
+	}
+}
