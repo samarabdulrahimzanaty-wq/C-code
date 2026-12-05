@@ -1,0 +1,42 @@
+#pragma once
+#include<iostream>
+using namespace std;
+enum enOperator{Add='+',Subtract='-',Multiply='*',Devide='/' };
+namespace MyCalculator {
+	float ReadNum(string Message) {
+		float Num; cout << Message << endl; cin >> Num;
+		while (cin.fail())
+		{
+			cin.clear();
+			cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+			cout << "Invalid Number Please Enter Number :\n"; cin >> Num;
+
+		}
+		return Num;
+	}
+	enOperator ReadOp() {
+		int op;
+		cout << "Please Enter Operation Type (+,-,*,/,% ): "; cin >> op;
+		return (enOperator)op;
+	}
+
+	float CAL(float Num1, float Num2,enOperator op) {
+		switch (op)
+		{
+		case '+':
+			return Num1 + Num2;
+		case '-':
+			return Num1 - Num2;
+		case '*':
+			return Num1 * Num2;
+		case '/':
+			return Num1 / Num2;
+		default:
+			return Num1+ Num2;
+
+
+		
+		}
+	}
+
+}
