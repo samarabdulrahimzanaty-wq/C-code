@@ -1,0 +1,41 @@
+#pragma once
+#include<iostream>
+using namespace std;
+namespace ReadNumber {
+	int ReadNumber(string Message) {
+		int Num; cout << Message << endl; cin >> Num;
+		while (cin.fail()|| (Num<=-1||Num>=101))
+		{
+			cin.clear();
+			cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+			cout << "Invalid Num Enter Valid Number ?\n"; cin >> Num;
+
+		}
+		return Num;
+	}
+}
+namespace CalGrade {
+	char GetGrade(int Mark) {
+		if (Mark >= 90) {
+			return 'A';
+		}
+		else if (Mark >= 80) {
+			return 'B';
+		}
+		else if (Mark >= 70) {
+			return 'C';
+		}
+		else if (Mark >= 60) {
+			return 'D';
+		}
+		else if (Mark >= 50) {
+			return 'E';
+		}
+		else {
+			return 'F';
+		}
+
+	}
+
+
+}
