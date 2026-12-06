@@ -6,6 +6,7 @@ namespace MyEnum {
 	enum enMonth{January=1,February,March,April,May,June,July,August,September,October,November,December};
 	enum enColor{Red=1,Green,Yellow,Orange,Blue,Black,White,Brown,Prink,Purple};
 }
+
 namespace PrintMenu {
 	string Tab(int Num) {
 		string t = "";
@@ -88,6 +89,7 @@ namespace ReadEnums {
 		return (enColor)ReadNumInRange(1,10,"Enter Number Color From 1 To 10 : ");
 	}
 }
+namespace GetElements {
 	using namespace MyEnum;
 	using namespace ReadEnums;
 
