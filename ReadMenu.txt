@@ -66,23 +66,28 @@ namespace PrintMenu {
 }
 namespace ReadEnums {
 	using namespace MyEnum;
-	enDaysInWeek ReadDay() {
-		int day = 0;
-		cout << "Enter Number Day From 1 to 7 : "; cin >> day;
-		return (enDaysInWeek)day;
+	int ReadNumInRange(int From, int To, string Message) {
+		int Num;
+		do {
+			cout << Message << endl;
+			cin >> Num;
+		} while (Num<From || Num>To);
+		return Num;
 	}
+	enDaysInWeek ReadDay() {	
+		return (enDaysInWeek)ReadNumInRange(1,7,"Enter Number Day From 1 to 7 : ");
+	}
+	
 	enMonth ReadMonth() {
-		int Month = 0;
-		cout << "Enter Number Month from 1 to 12 : "; cin >> Month;
-		return (enMonth)Month;
+		
+		
+		return (enMonth)ReadNumInRange(1,12,"Enter Number Month From 1 to 12 : ");
 	}
 	enColor ReadColor() {
-		int color = 0; 
-		cout << "Enter Number Of Color From 1 to 10 :  "; cin >> color;
-		return (enColor)color;
+		
+		return (enColor)ReadNumInRange(1,10,"Enter Number Color From 1 To 10 : ");
 	}
 }
-namespace GetElements {
 	using namespace MyEnum;
 	using namespace ReadEnums;
 
