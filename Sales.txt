@@ -38,3 +38,11 @@ namespace CalculateRemainder {
 		return R;
 	}
 }
+namespace LoanMount {
+	float TotalOfMonth(float LoanMount, float MonthlyPayment) {
+		return LoanMount / MonthlyPayment;
+	}
+	float CalMonthlyPayMent(float LoanMount, float Month) {
+		return LoanMount / Month;
+	}
+}
