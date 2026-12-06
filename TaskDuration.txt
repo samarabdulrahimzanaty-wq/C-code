@@ -1,0 +1,59 @@
+#pragma once
+#include<iostream>
+using namespace std;
+
+struct StTaskDuration {
+	int Days, Hours, Minutes, Seconds;
+};
+namespace ReadSeconds {
+	int ReadSEC(string Message)
+	{
+		int Num;
+		cout << "Enter Seconds : "; cin >> Num;
+		while (cin.fail()) {
+			cin.clear();
+			cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+			cout << "Invalid Number Enter Number : "; cin >> Num;
+		}
+		return Num;
+	}
+}
+namespace TaskDuration {
+	StTaskDuration ReadTaskDuration() {
+		StTaskDuration TaskDuration;
+		cout << "Enter Days = "; cin >> TaskDuration.Days;
+		cout << "Enter Hours = "; cin >> TaskDuration.Hours;
+		cout << "Enter Minutes = "; cin >> TaskDuration.Minutes;
+		cout << "Enter Seconds = "; cin >> TaskDuration.Seconds;
+		return TaskDuration;
+
+	}
+	int TotalSeconds(StTaskDuration Duration) {
+		int TotalSeconds = 0;
+		TotalSeconds = Duration.Days * 24 * 60 * 60;
+		TotalSeconds = TotalSeconds + Duration.Hours * 60 * 60;
+		TotalSeconds = TotalSeconds + Duration.Minutes * 60;
+		TotalSeconds = TotalSeconds + Duration.Seconds;
+		return TotalSeconds;
+	}
+	StTaskDuration CALTaskDuration(int TotalOfSeconds) {
+		StTaskDuration Duration;
+		int Remainder = 0;
+		const int NumOfSecondsPerDay =24 * 60 * 60;
+		const int NumofSecondsPerHours = 60 * 60;
+		const int NumOfSecondsPerMinut = 60;
+		Duration.Days = TotalOfSeconds / NumOfSecondsPerDay;
+		Remainder = TotalOfSeconds % NumOfSecondsPerDay;//hours+minuts+seconds
+		Duration.Hours = Remainder /NumofSecondsPerHours;
+		Remainder = Remainder % NumofSecondsPerHours;//minutes+seconds
+		Duration.Minutes = Remainder / NumOfSecondsPerMinut;
+		Remainder = Remainder % NumOfSecondsPerMinut;//seconds
+		Duration.Seconds = Remainder;
+		return Duration;
+
+	}
+	void PrintTasDuration(StTaskDuration Duration) {
+		cout << Duration.Days << " : " << Duration.Hours << " : " << Duration.Minutes << " : " << Duration.Seconds << endl;
+	}
+
+}
