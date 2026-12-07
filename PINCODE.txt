@@ -1,0 +1,48 @@
+#pragma once
+#include<iostream>
+using namespace std;
+namespace PINCode {
+	string ReadPinCode() {
+		string PinCode;
+		cout << "Enter Pin Code : \n"; cin >> PinCode;
+		return PinCode;
+	}
+	bool Login() {
+		string PinCode = "";
+		int Counter = 3;
+		do {
+			Counter--;
+			PinCode = ReadPinCode();
+			if (PinCode == "1234") {
+				return 1;
+			}
+			else {
+				system("color 4F");
+				cout << "Wrong PIN - Code " << Counter << " More Times \n";
+			}
+		} while (PinCode != "1234"&&Counter>=1);
+		return 0;
+	}
+}
+-----------------------------------
+.CCP
+
+
+
+#include<iostream>
+#include"PINCODE.h";
+using namespace std;
+int main() {
+	if (PINCode::Login()) {
+		system("color 0F");
+		cout << "You Are Acount Balance Is : " << 7500 << endl;
+	}
+	else {
+		cout << "\a";
+		system("color 5F");
+	
+		cout<<"\nou Are Card Is Blacked Call The Banck For Help\n";
+	}
+	
+	return 0;
+}
